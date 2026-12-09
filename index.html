@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Petualangan Paus Matematika</title>
+<meta name="claude:search" content="Game kuis Matematika kelas 1 SD untuk satu pemain. Paus berenang di laut, makan ikan jika jawaban benar dan menabrak karang jika salah, dengan 5 nyawa. 50 soal bergambar dalam 4 level: penjumlahan, pengurangan sampai 10 dan bentuk benda, dengan sertifikat cetak.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Fredoka,"Trebuchet MS",Arial,sans-serif;background:#063a6b;color:#12315a;min-height:100vh;-webkit-user-select:none;user-select:none}
+#app{max-width:760px;margin:0 auto;padding:8px}
+.hud{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#ffffffee;border-radius:14px;padding:6px 12px;font-weight:600;font-size:15px}
+#sea{position:relative;height:200px;margin:8px 0;border-radius:18px;overflow:hidden;background:linear-gradient(#5fd3ff,#1b8fd6 55%,#0a4c93);box-shadow:0 4px 0 #04284d}
+.bub{position:absolute;bottom:-20px;border-radius:50%;background:#ffffff66;animation:bub 7s linear infinite}
+@keyframes bub{to{transform:translateY(-240px)}}
+#reef{position:absolute;bottom:0;left:0;right:0;font-size:30px;display:flex;justify-content:space-around;line-height:1}
+#goal{position:absolute;right:2px;bottom:0;font-size:34px;filter:drop-shadow(0 0 6px gold)}
+#wr{position:absolute;left:var(--x,2%);top:15px;width:92px;height:56px;transition:left 1.2s ease-in-out,top 1.2s ease-in-out}
+#wr svg{width:92px;height:56px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+#fs,#ob{position:absolute;left:112px;top:8px;font-size:36px;transition:all .7s}
+#fs{animation:bob 1.3s infinite}
+#fs.eaten{transform:translateX(-70px) scale(.2);opacity:0}
+#ob{display:none;font-size:56px;top:-8px}
+#st{display:none;position:absolute;left:46px;top:-26px;font-size:22px;animation:spin 1s linear infinite;width:60px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eat svg{animation:eat .9s}
+@keyframes eat{30%{transform:scale(1.25)}}
+.hit svg{animation:hit 1.9s}
+@keyframes hit{15%{transform:translateX(24px)}30%{transform:translateX(-12px) rotate(-8deg)}50%{transform:rotate(8deg)}70%{transform:rotate(-6deg)}}
+.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 0 #04284d}
+.qn{font-size:13px;color:#2a7bd4;font-weight:600}.qt{font-size:20px;font-weight:600;margin:4px 0 8px}
+.pic{font-size:34px;text-align:center;background:#eaf7ff;border-radius:12px;padding:8px;margin:6px 0 10px;line-height:1.3;word-break:break-all}
+.opt,.btn{display:block;width:100%;font:inherit;font-size:20px;font-weight:600;border:3px solid #7cc4f5;background:#f2fbff;color:#12315a;border-radius:14px;padding:10px;margin:7px 0;cursor:pointer;text-align:left}
+.opt.on{background:#ffe27a;border-color:#f5a623}
+.btn{background:#ff8a3d;border-color:#d9650f;color:#fff;text-align:center}
+.row{display:flex;gap:10px}.row .opt{text-align:center;font-size:24px}
+.in{width:100%;font:inherit;font-size:30px;text-align:center;border:3px solid #7cc4f5;border-radius:14px;padding:8px}
+.kp{display:grid;gap:5px;margin:8px 0;grid-template-columns:repeat(10,1fr)}
+.kp.n{grid-template-columns:repeat(5,1fr)}
+.kp button{font:inherit;font-size:20px;font-weight:600;padding:10px 0;border:2px solid #7cc4f5;border-radius:10px;background:#f2fbff;cursor:pointer}
+#fb{min-height:28px;font-weight:600;font-size:18px;text-align:center;margin-top:6px}
+#mj{position:relative;display:flex;justify-content:space-between;gap:46px;touch-action:none}
+#mj>div{flex:1}
+.m{border:3px solid #7cc4f5;border-radius:12px;padding:8px;margin:7px 0;background:#f2fbff;font-weight:600;font-size:17px;min-height:50px;display:flex;align-items:center;gap:6px;cursor:pointer;touch-action:none}
+.m.s{background:#ffe27a}.m b{font-size:24px}
+#ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c{text-align:center}.c h2{margin:6px 0}
+.big{font-size:54px}
+input.in2{font:inherit;font-size:20px;padding:8px;border:3px solid #7cc4f5;border-radius:12px;width:100%;margin:4px 0}
+#win{display:none}
+#sea2{position:relative;height:230px;border-radius:18px;overflow:hidden;background:linear-gradient(#7fe0ff,#1b8fd6 60%,#0a4c93);margin-bottom:8px}
+#sea2 .d{position:absolute;font-size:34px;animation:dance 1s ease-in-out infinite}
+@keyframes dance{25%{transform:translateY(-22px) rotate(-14deg)}75%{transform:translateY(-10px) rotate(14deg)}}
+#cert{background:#fffbe8;border:8px double #d9a21b;border-radius:10px;padding:18px;text-align:center;color:#5a3b00}
+#cert h1{margin:4px 0;font-size:30px;color:#b8770b}#cert .nm{font-size:30px;font-weight:600;border-bottom:2px dotted #b8770b;display:inline-block;padding:0 16px;margin:6px 0}
+.hint{font-size:13px;color:#fff;text-align:center;margin:6px}
+@media print{body{background:#fff}#app>*:not(#win){display:none!important}#win .np,#sea2{display:none!important}#cert{border-width:10px}}
+</style></head><body><div id="app">
+<div class="hud" id="hud" style="display:none"><span id="h1"></span><span id="h2"></span><span id="h3"></span></div>
+<div id="sea" style="display:none"><div id="reef"></div><div id="goal">🪸🐚🪸</div><div id="wr"><div id="svgw"></div><div id="fs">🐟</div><div id="ob">🪸</div><div id="st">⭐⭐⭐</div></div></div>
+<div id="main" class="card c"></div>
+<div id="fb" style="color:#fff"></div>
+<div id="win"><div id="sea2"></div><div id="cert"></div><div class="np"><button class="btn" onclick="location.reload()">🔄 Main Lagi</button><div class="hint">Untuk mencetak sertifikat: tekan Ctrl+P, atau gunakan menu Export → PDF pada halaman ini.</div></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),R=(e,n)=>e.repeat(n),sh=a=>[...a].sort(()=>Math.random()-.5),pk=a=>a[Math.floor(Math.random()*a.length)];
+const W=`<svg viewBox="0 0 120 70"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd6ff"/><stop offset="1" stop-color="#1b6fd1"/></linearGradient></defs><path d="M14 38Q0 26 3 8Q14 12 20 28Z" fill="#2a86e0"/><path d="M10 40Q12 8 62 10Q106 12 110 40Q104 64 60 64Q20 64 10 40Z" fill="url(#wg)"/><path d="M16 46Q60 68 106 46Q98 62 60 62Q26 62 16 46Z" fill="#eaf9ff"/><circle cx="88" cy="30" r="7" fill="#fff"/><circle cx="90" cy="30" r="3.5" fill="#123"/><circle cx="92" cy="28.5" r="1.2" fill="#fff"/><circle cx="96" cy="40" r="5" fill="#ff9db8" opacity=".7"/><path d="M82 46Q96 52 108 42" stroke="#0d4a96" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M60 10Q58 0 52 -1M60 10Q64 0 70 -1" stroke="#bfefff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const mc=(q,p,o,a)=>({t:'pg',q,p,o,a}),kx=(q,p,o,a)=>({t:'pk',q,p,o,A:a.map(i=>o[i])}),is=(q,p,a,k)=>({t:'is',q,p,a,k}),bs=(q,p,a)=>({t:'bs',q,p,a});
+const mj=(pairs,opts)=>({t:'mj',pairs,opts});
+const LV=[
+{n:'Sangat Mudah',e:'🌱',u:[
+mc('Ada 3 apel. Ibu memberi 2 apel lagi. Berapa jumlah apel sekarang?',R('🍎 ',3)+' + '+R('🍎 ',2),['4','5','6'],'5'),
+mc('Di keranjang ada 4 bola. Dimasukkan 3 bola lagi. Jumlah bola menjadi …',R('⚽',4)+' + '+R('⚽',3),['6','7','8'],'7'),
+mc('Hasil dari 6 + 2 adalah …','6️⃣ + 2️⃣ = ❓',['7','8','9'],'8'),
+is('🍌🍌🍌 + 🍌🍌 = …','3 + 2 = …',['5'],'n'),
+is('Hasil dari 7 + 1 adalah …','7 + 1 = …',['8'],'n'),
+is('Hasil dari 9 − 6 adalah …','9 − 6 = …',['3'],'n'),
+bs('4 + 3 = 7.','',true),bs('5 + 5 = 10.','',true),bs('Koin memiliki bentuk lingkaran.','🪙',true),bs('Buku tulis umumnya berbentuk segi empat.','📒',true)]},
+{n:'Mudah',e:'🐠',u:[
+mc('Ada 9 permen. Dimakan 3 permen. Sisa permen adalah …',R('🍬',9)+' → dimakan 3',['5','6','7'],'6'),
+mc('Hasil dari 8 − 5 adalah …','8️⃣ − 5️⃣ = ❓',['2','3','4'],'3'),
+mc('Ada 5 kupu-kupu. Datang lagi 4 kupu-kupu. Jumlahnya …',R('🦋',5)+' + '+R('🦋',4),['8','9','10'],'9'),
+mc('Bilangan yang tepat untuk 7 − 2 = …','7️⃣ − 2️⃣ = ❓',['4','5','6'],'5'),
+kx('Benda yang berbentuk lingkaran adalah …','🪙 🍽️ 📏',['Koin','Piring','Penggaris'],[0,1]),
+kx('Benda yang berbentuk segi empat adalah …','🚪 ◻️ ⚽',['Pintu','Ubin persegi','Bola'],[0,1]),
+is('Ada 4 ikan. Datang 5 ikan lagi. Jumlah ikan ada …',R('🐟',4)+' + '+R('🐟',5),['9'],'n'),
+is('Ada 10 balon. 4 balon terbang. Sisa balon …',R('🎈',10)+' − 4 = …',['6'],'n'),
+is('Ada 6 pensil. Dipinjam 2 pensil. Sisa pensil …',R('✏️',6)+' − 2 = …',['4'],'n'),
+bs('10 − 4 = 6.','',true),bs('8 − 5 = 3.','',true),bs('Lingkaran memiliki sisi lengkung.','⭕',true),bs('Bentuk roda adalah segitiga.','🛞',false)]},
+{n:'Sedang',e:'🐡',u:[
+mc('Bentuk permukaan jam dinding biasanya …','🕒',['Segitiga','Segi empat','Lingkaran'],'Lingkaran'),
+mc('Benda yang berbentuk segitiga adalah …','🚸 🪙 📘',['Rambu peringatan','Koin','Buku'],'Rambu peringatan'),
+mc('Benda yang berbentuk segi empat adalah …','🍽️ 🪟 🛞',['Piring','Jendela','Roda'],'Jendela'),
+kx('Kelompok penjumlahan yang hasilnya 8 adalah …',R('🟠',5)+' + '+R('🟠',3),['5 + 3','4 + 4','6 + 1'],[0,1]),
+kx('Operasi hitung yang hasilnya 6 adalah …','🔢',['3 + 3','9 − 3','8 − 1'],[0,1]),
+kx('Pernyataan pengurangan yang benar adalah …',R('🍪',7),['7 − 2 = 5','10 − 4 = 6','6 − 3 = 4'],[0,1]),
+kx('Benda yang berbentuk segitiga adalah …','🍕 📐 📒',['Potongan pizza','Penggaris segitiga','Buku tulis'],[0,1]),
+kx('Hasil penjumlahan yang sama dengan 10 adalah …','🔟',['5 + 5','6 + 4','7 + 2'],[0,1]),
+is('Bangun datar yang bentuknya seperti roda adalah …','🛞',['lingkaran'],'t'),
+is('Bentuk permukaan buku tulis adalah …','📘',['segiempat','persegi','persegipanjang'],'t'),
+bs('9 − 2 = 6.','',false),
+mj([['3 + 3 = …','🍓🍓🍓 + 🍓🍓🍓','6'],['8 − 3 = …','','5'],['Bentuk koin adalah …','🪙','⭕ Lingkaran'],['Bentuk rambu peringatan adalah …','🚸','🔺 Segitiga'],['Bentuk permukaan jendela adalah …','🪟','◻️ Segi empat']],['6','5','⭕ Lingkaran','🔺 Segitiga','◻️ Segi empat'])]},
+{n:'Sulit',e:'🐳',u:[
+kx('Hasil pengurangan yang sama dengan 4 adalah …','4️⃣',['8 − 4','6 − 2','9 − 4'],[0,1]),
+kx('Benda-benda yang dapat dikelompokkan berdasarkan bentuk adalah …','⭕⭕⭕ 🔺🔺🔺',['Semua berbentuk lingkaran','Semua berwarna merah','Semua berbentuk segitiga'],[0,2]),
+kx('Pernyataan yang benar tentang bangun datar adalah …','⭕ 🔺 ◻️',['Lingkaran memiliki sisi lengkung','Segitiga memiliki tiga sisi','Segi empat memiliki empat sisi'],[0,1,2]),
+is('Bangun datar yang memiliki tiga sisi disebut …','🔺',['segitiga'],'t'),
+is('Bentuk bangun datar yang memiliki sisi lengkung adalah …','⭕',['lingkaran'],'t'),
+bs('Segitiga memiliki empat sisi.','🔺',false),
+mj([['4 + 4 = …','','8'],['10 − 7 = …','','3'],['Bentuk piring adalah …','🍽️','⭕ Lingkaran'],['Bangun datar dengan 3 sisi adalah …','🔺','🔺 Segitiga'],['6 + 3 = …','','9']],['8','3','⭕ Lingkaran','🔺 Segitiga','9'])]}];
+const FL=[];let n0=1;LV.forEach((l,li)=>l.u.forEach(u=>{u.li=li;u.n0=n0;n0+=u.t=='mj'?5:1;FL.push(u)}));const N=FL.length;
+let me={},lv=0,g=0,score=0,lives=5,lvS=0,lock=0,AC,sel=null,links={},drag=null,wt;
+/* audio */
+function tn(f,s,d,ty='triangle',v=.18){try{const o=AC.createOscillator(),a=AC.createGain();o.type=ty;o.frequency.value=f;o.connect(a);a.connect(AC.destination);const t=AC.currentTime+s;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
+const sOK=()=>[523,659,784,1047].forEach((f,i)=>tn(f,i*.1,.25)),sBAD=()=>{tn(220,0,.3,'sawtooth',.12);tn(165,.25,.4,'sawtooth',.12);tn(110,.55,.5,'square',.1)};
+function sWin(){const m=[523,659,784,1047,784,880,1047,1319,1047,784,659,784,1047];m.forEach((f,i)=>{tn(f,i*.22,.3);tn(f/2,i*.22,.3,'sine',.08)})}
+/* start */
+$('#svgw').innerHTML=W;$('#reef').innerHTML=sh(['🪸','🌿','🐚','🪸','🌿','🪸']).join('');
+for(let i=0;i<12;i++){const b=document.createElement('i');b.className='bub';const s=6+Math.random()*12;b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-delay:-${Math.random()*7}s`;$('#sea').appendChild(b)}
+$('#main').innerHTML=`<div class=big>🐳</div><h2>Petualangan Paus Matematika</h2><div>Bantu Paus makan ikan dan sampai ke terumbu karang yang indah!</div><input class=in2 id=nm placeholder="Nama kamu" maxlength=30><input class=in2 id=kl placeholder="Kelas (contoh: 1 A)" maxlength=10><button class=btn onclick=go()>▶ Mulai Main</button>`;
+function go(){const a=$('#nm').value.trim(),k=$('#kl').value.trim();if(!a||!k){$('#fb').textContent='Isi nama dan kelas dulu ya 😊';return}me={n:a,k};AC=new(window.AudioContext||window.webkitAudioContext)();$('#fb').textContent='';$('#hud').style.display='flex';$('#sea').style.display='block';intro()}
+function hud(){$('#h1').textContent='👤 '+me.n+' • Kelas '+me.k;$('#h2').textContent=LV[lv].e+' Level '+(lv+1)+': '+LV[lv].n+'   ❤️'.repeat(0)+'  '+'❤️'.repeat(lives)+'🤍'.repeat(5-lives);$('#h3').textContent='⭐ Skor: '+score}
+function setX(){const p=g/N;$('#wr').style.setProperty('--x',(2+50*p)+'%');$('#wr').style.top=(15+85*p)+'px'}
+function intro(){lv=FL[g]?FL[g].li:lv;lvS=score;hud();setX();$('#main').innerHTML=`<div class=big>${LV[lv].e}</div><h2>Level ${lv+1}: ${LV[lv].n}</h2><div>Jawab dengan teliti. Nyawamu ada ❤️ ${lives}</div><button class=btn onclick=show()>Mulai Level</button>`}
+function nq(u){return u.t=='mj'?`Soal ${u.n0}–${u.n0+4}`:'Soal '+u.n0}
+function kp(k){const keys=k=='n'?[...'1234567890']:[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];return `<div class="kp ${k}">${keys.map(x=>`<button onclick="ky('${x}')">${x}</button>`).join('')}${k=='t'?'<button onclick="ky(\' \')">␣</button>':''}<button onclick="ky('')">⌫</button></div>`}
+function ky(x){const i=$('#ans');i.value=x===''?i.value.slice(0,-1):i.value+x}
+function show(){hud();lock=0;sel=null;links={};const u=FL[g];let h=`<div style="text-align:left"><div class=qn>${nq(u)} dari 50</div>`;
+if(u.t!='mj')h+=`<div class=qt>${u.q}</div>`+(u.p?`<div class=pic>${u.p}</div>`:'');else h+=`<div class=qt>Tarik garis dari soal ke jawaban yang benar!</div>`;
+if(u.t=='pg'){u.o2=sh(u.o);h+=u.o2.map((o,k)=>`<button class=opt onclick="pg(${k})">${'ABC'[k]}. ${o}</button>`).join('')}
+if(u.t=='pk'){u.o2=sh(u.o);u.S=new Set;h+='<div class=qn>Pilih semua jawaban yang benar</div>'+u.o2.map((o,k)=>`<button class=opt id=k${k} onclick="tg(${k})">☐ ${o}</button>`).join('')+'<button class=btn onclick=ck()>✔ Periksa</button>'}
+if(u.t=='is')h+=`<input class=in id=ans inputmode="${u.k=='n'?'numeric':'text'}" autocomplete=off placeholder="Ketik jawabanmu">`+kp(u.k)+'<button class=btn onclick=ck()>✔ Periksa</button>';
+if(u.t=='bs')h+='<div class=row><button class=opt onclick="bj(true)">✅ Benar</button><button class=opt onclick="bj(false)">❌ Salah</button></div>';
+if(u.t=='mj'){u.r=sh(u.opts);h+=`<div id=mj><svg id=ln></svg><div>${u.pairs.map((p,k)=>`<div class=m id=l${k} onpointerdown="ds(event,${k})"><span>${p[0]}<br><b>${p[1]}</b></span></div>`).join('')}</div><div>${u.r.map((o,k)=>`<div class=m id=r${k} onclick="rc(${k})"><b>${o}</b></div>`).join('')}</div></div><button class=btn onclick=ck()>✔ Periksa</button>`}
+$('#main').innerHTML=h+'</div>';$('#main').className='card';$('#fb').textContent=''}
+/* answers */
+const nz=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function pg(k){if(lock)return;const u=FL[g],ok=u.o2[k]==u.a;fin(ok,ok?2:0,u.a)}
+function bj(v){if(lock)return;const u=FL[g],ok=v===u.a;fin(ok,ok?2:0,u.a?'Benar':'Salah')}
+function tg(k){if(lock)return;const u=FL[g];u.S.has(k)?u.S.delete(k):u.S.add(k);const b=$('#k'+k);b.classList.toggle('on',u.S.has(k));b.textContent=(u.S.has(k)?'☑ ':'☐ ')+u.o2[k]}
+function ck(){if(lock)return;const u=FL[g];
+if(u.t=='pk'){const s=[...u.S].map(k=>u.o2[k]);if(!s.length)return;const ok=s.length==u.A.length&&s.every(x=>u.A.includes(x));fin(ok,ok?2:0,u.A.join(' dan '))}
+else if(u.t=='is'){const v=nz($('#ans').value);if(!v)return;const ok=u.a.map(nz).includes(v);fin(ok,ok?2:0,u.a[0])}
+else{const ks=Object.keys(links);if(ks.length<5){$('#fb').textContent='Hubungkan semua soal dulu ya!';return}let c=0;u.pairs.forEach((p,k)=>{if(u.r[links[k]]==p[2])c++});fin(c==5,c*2,'Ada '+(5-c)+' pasangan yang salah')}}
+/* matching */
+function pos(el,box){const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();return[a.left-b.left,a.top-b.top+a.height/2,a.right-b.left]}
+function draw(px,py){const box=$('#mj');if(!box)return;let s='';Object.entries(links).forEach(([l,r])=>{const A=pos($('#l'+l),box),B=pos($('#r'+r),box);s+=`<line x1="${A[2]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#f5821f" stroke-width="5" stroke-linecap="round"/>`});if(sel!==null&&px!=null){const A=pos($('#l'+sel),box);s+=`<line x1="${A[2]}" y1="${A[1]}" x2="${px}" y2="${py}" stroke="#2a7bd4" stroke-width="4" stroke-dasharray="6"/>`}$('#ln').innerHTML=s;document.querySelectorAll('.m').forEach(e=>e.classList.remove('s'));if(sel!==null)$('#l'+sel).classList.add('s')}
+function ds(e,k){if(lock)return;sel=k;drag=1;delete links[k];draw(e.clientX-$('#mj').getBoundingClientRect().left,e.clientY-$('#mj').getBoundingClientRect().top)}
+function rc(k){if(sel===null||lock)return;Object.keys(links).forEach(l=>{if(links[l]==k)delete links[l]});links[sel]=k;sel=null;draw()}
+addEventListener('pointermove',e=>{if(drag&&sel!==null){const b=$('#mj').getBoundingClientRect();draw(e.clientX-b.left,e.clientY-b.top)}});
+addEventListener('pointerup',e=>{if(!drag)return;drag=null;const el=document.elementFromPoint(e.clientX,e.clientY),r=el&&el.closest&&el.closest('[id^=r]');if(r&&sel!==null&&r.id.match(/^r\d$/))rc(+r.id.slice(1));else draw()});
+/* flow */
+function fin(ok,pts,info){lock=1;score+=pts;if(!ok)lives--;(ok?sOK:sBAD)();hud();$('#fb').textContent=ok?'🎉 Hebat! Paus makan ikan!':'😵 Ups! Paus pusing. Jawaban benar: '+info;
+const wr=$('#wr'),fs=$('#fs');
+if(ok){fs.classList.add('eaten');wr.classList.add('eat');tn(880,.5,.15,'sine',.2);setTimeout(()=>{wr.classList.remove('eat');nx()},1100)}
+else{$('#ob').textContent=pk(['🪸','🚢']);$('#ob').style.display='block';fs.style.opacity=0;wr.classList.add('hit');$('#st').style.display='block';setTimeout(()=>{wr.classList.remove('hit');$('#st').style.display='none';$('#ob').style.display='none';nx()},2400)}}
+function nx(){const fs=$('#fs');fs.classList.remove('eaten');fs.style.opacity=1;fs.textContent=pk(['🐟','🐠','🐡']);if(lives<=0)return over();g++;if(g>=N)return win();setX();if(FL[g].li!=lv)setTimeout(intro,1300);else setTimeout(show,1300)}
+function over(){$('#main').innerHTML=`<div class=big>😵‍💫</div><h2>Nyawa habis!</h2><div>Jangan menyerah! Ayo coba lagi level ini.</div><button class=btn onclick=retry()>🔁 Coba Lagi</button>`;$('#fb').textContent=''}
+function retry(){lives=5;score=lvS;g=FL.findIndex(u=>u.li==lv);setX();intro()}
+function win(){$('#hud').style.display='none';$('#sea').style.display='none';$('#main').style.display='none';$('#fb').textContent='';$('#win').style.display='block';
+let h='';for(let i=0;i<8;i++)h+=`<div class=d style="left:${5+i*12}%;bottom:${40+Math.random()*100}px;animation-delay:-${Math.random()}s">${pk(['🐟','🐠','🐡','🦀','🐙'])}</div>`;
+h+=`<div class=d style="left:50%;top:28px;margin-left:-70px;width:140px;animation-duration:.8s">${W}</div><div class=d style="left:8px;top:8px">🎶</div><div class=d style="right:8px;top:8px">🎉</div><div style="position:absolute;bottom:0;left:0;right:0;font-size:38px;text-align:center">🪸🐚🌿🪸🐚🪸🌿🪸</div>`;$('#sea2').innerHTML=h;
+const d=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+$('#cert').innerHTML=`<div style="font-size:42px">🏆🐳🏆</div><h1>SERTIFIKAT</h1><div>Diberikan kepada</div><div class=nm>${me.n.replace(/</g,'&lt;')}</div><div>Kelas ${me.k.replace(/</g,'&lt;')}</div><p>telah berhasil membawa Paus sampai ke terumbu karang yang indah dalam permainan <b>Matematika Kelas 1 SD</b><br>(Penjumlahan, Pengurangan sampai 10 dan Berbagai Bentuk Benda)</p><div style="font-size:28px;font-weight:600">Skor Total: ${score} / 100</div><div style="margin-top:8px">${d}</div>`;
+sWin();wt=setInterval(sWin,3200)}
+</script></body></html>
